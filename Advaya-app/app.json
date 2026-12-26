@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "OceanMind Mobile",
+    "slug": "oceanmind-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.oceanmind.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "OceanMind uses your location to guide vessels, attach precise report coordinates, and send SOS beacons.",
+        "NSCameraUsageDescription": "OceanMind uses the camera to capture pollution evidence and incident reports.",
+        "NSPhotoLibraryUsageDescription": "OceanMind accesses media so crews can attach photo and video evidence to reports."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.oceanmind.mobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

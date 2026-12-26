@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07101b">
+  <title>Aerium Atelier</title>
+  <meta
+    name="description"
+    content="A production-grade premium webpage built around a full-page Spline scene, with luxury glassmorphism, cinematic spacing, and polished conversion-focused sections."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page--spline">
+  <div class="spline-shell">
+    <video
+      class="spline-shell__viewer"
+      autoplay
+      loop
+      muted
+      playsinline
+      src="assets/bg.mp4"
+    ></video>
+    <div class="spline-shell__veil"></div>
+    <div class="spline-shell__mesh"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="site-nav glass interactive" id="siteNav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Aerium Atelier home">
+          <span class="brand__mark"></span>
+          <span class="brand__copy">
+            <strong>AERIUM</strong>
+            <span>Spatial Product Atelier</span>
+          </span>
+        </a>
+
+        <div class="site-nav__links">
+          <a href="#features">Features</a>
+          <a href="#studio">Studio</a>
+          <a href="#showcase">Showcase</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+
+        <a class="button button--primary" href="app.html">Start A Build</a>
+      </nav>
+    </header>
+
+    <main id="top" class="site-main">
+      <section class="hero section">
+        <div class="hero__layout">
+          <article class="hero-card glass interactive reveal">
+            <p class="eyebrow">Luxury Digital Systems</p>
+            <h1>
+              Websites that feel
+              <span class="hero-card__accent">physically premium</span>
+              before a single feature is explained.
+            </h1>
+            <p class="hero-card__copy">
+              We build cinematic product experiences for ambitious brands, combining spatial interaction,
+              disciplined conversion design, and ice-clear glassmorphism without muting the living background.
+            </p>
+
+            <div class="hero-card__actions">
+              <a class="button button--primary" href="app.html">Open Live Model</a>
+              <a class="button button--secondary" href="#showcase">View Signature Work</a>
+            </div>
+
+            <div class="hero-card__kpis" aria-label="Key performance indicators">
+              <article class="kpi-pill">
+                <span>Launch Velocity</span>
+                <strong>4 week premium sprints</strong>
+              </article>
+              <article class="kpi-pill">
+                <span>Client Mix</span>
+                <strong>Luxury SaaS, EV, AI</strong>
+              </article>
+              <article class="kpi-pill">
+                <span>Delivery Standard</span>
+                <strong>Design + code in one rail</strong>
+              </article>
+            </div>
+          </article>
+
+          <div class="hero-aside">
+            <article class="signal-card glass interactive reveal">
+              <span class="signal-card__label">Scene Integrity</span>
+              <strong>Spline stays interactive behind every section</strong>
+              <p>Light frosted surfaces keep the cursor-reactive scene visible instead of burying it.</p>
+            </article>
+            <article class="signal-card glass interactive reveal">
+              <span class="signal-card__label">Visual System</span>
+              <strong>Silver glass, azure glow, cinematic spacing</strong>
+              <p>Every panel is tuned for depth, softness, and luxury-grade readability.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Features</p>
+          <h2>Every layer designed to feel expensive, deliberate, and effortless.</h2>
+          <p>
+            The interface system balances futuristic spectacle with production-ready clarity, so the page feels bold
+            without ever losing structure.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card glass interactive reveal">
+            <span class="feature-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" /></svg>
+            </span>
+            <h3>Spatial-first composition</h3>
+            <p>Foreground content is staged around the Spline scene instead of flattening it beneath opaque layout blocks.</p>
+          </article>
+          <article class="feature-card glass interactive reveal">
+            <span class="feature-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v10H5zM8 4h8M8 20h8" /></svg>
+            </span>
+            <h3>Luxury glass surfaces</h3>
+            <p>Refined frost, clean borders, inner highlights, and restrained glow create the right premium depth profile.</p>
+          </article>
+          <article class="feature-card glass interactive reveal">
+            <span class="feature-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17 10 12l3 3 6-8" /></svg>
+            </span>
+            <h3>Conversion architecture</h3>
+            <p>Hero, trust, showcase, and CTA sections are sequenced to guide premium buyers without clutter or friction.</p>
+          </article>
+          <article class="feature-card glass interactive reveal">
+            <span class="feature-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.2 8.9-8 10-4.8-1.1-8-5-8-10V7l8-4z" /></svg>
+            </span>
+            <h3>Accessibility-aware polish</h3>
+            <p>Readable contrast, semantic layout, hover focus clarity, and reduced-motion handling keep the elegance usable.</p>
+          </article>
+          <article class="feature-card glass interactive reveal">
+            <span class="feature-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h10v8H4zM16 11h4v8h-4z" /></svg>
+            </span>
+            <h3>Layered product storytelling</h3>
+            <p>Cards, metrics, quotes, and workflow panels create a clear premium hierarchy over a living background.</p>
+          </article>
+          <article class="feature-card glass interactive reveal">
+            <span class="feature-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </span>
+            <h3>Production-grade finish</h3>
+            <p>Responsive spacing, smooth section flow, and elegant micro-interactions make the build launch-ready.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="studio">
+        <div class="about-grid">
+          <article class="about-card glass interactive reveal">
+            <p class="eyebrow">Value Proposition</p>
+            <h2>Built for launch moments that need beauty and discipline in the same breath.</h2>
+            <p>
+              Aerium brings strategy, interface direction, motion language, and front-end craft into one premium studio
+              system. The result is a website that feels emotionally expensive and commercially sharp.
+            </p>
+
+            <div class="metric-row">
+              <article class="mini-metric">
+                <span>Retention</span>
+                <strong>Higher time-on-page through immersive depth</strong>
+              </article>
+              <article class="mini-metric">
+                <span>Perception</span>
+                <strong>Brand value elevated through tactile visual rhythm</strong>
+              </article>
+            </div>
+          </article>
+
+          <aside class="workflow-card glass interactive reveal" aria-label="Studio workflow">
+            <p class="eyebrow">Workflow</p>
+            <div class="workflow-step">
+              <span>01</span>
+              <div>
+                <strong>Position the narrative</strong>
+                <p>Clarify the premium angle, value signal, and emotional tone before interface decisions begin.</p>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <span>02</span>
+              <div>
+                <strong>Shape the surface system</strong>
+                <p>Define the glass grammar, motion behavior, type rhythm, and layered content hierarchy.</p>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <span>03</span>
+              <div>
+                <strong>Ship the conversion build</strong>
+                <p>Refine responsiveness, hover states, CTA flow, and production details until the page feels inevitable.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="showcase">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Product Showcase</p>
+          <h2>Layered case cards built to show taste, capability, and range.</h2>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card showcase-card--wide glass interactive reveal">
+            <div class="showcase-card__meta">
+              <span>Luxury Mobility</span>
+              <strong>Northstar EV Launch Layer</strong>
+            </div>
+            <p>
+              A cinematic product presence for an electric mobility brand, using quiet typography, cold-metal glass,
+              and motion-guided conversion flow.
+            </p>
+            <div class="showcase-tags">
+              <span>Hero storytelling</span>
+              <span>Dealer conversion</span>
+              <span>Immersive motion</span>
+            </div>
+          </article>
+
+          <article class="showcase-card glass interactive reveal">
+            <div class="showcase-card__meta">
+              <span>AI SaaS</span>
+              <strong>Helio Command Console</strong>
+            </div>
+            <p>High-trust glass dashboards and precise information hierarchy for enterprise-facing AI software.</p>
+            <div class="showcase-tags">
+              <span>Trust layer</span>
+              <span>Executive-ready</span>
+            </div>
+          </article>
+
+          <article class="showcase-card glass interactive reveal">
+            <div class="showcase-card__meta">
+              <span>Spatial Commerce</span>
+              <strong>Maison Atlas Experience</strong>
+            </div>
+            <p>Editorial luxury storefront storytelling tuned for high-consideration, design-aware buyers.</p>
+            <div class="showcase-tags">
+              <span>Premium commerce</span>
+              <span>Art direction</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="reviews">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Trust Layer</p>
+          <h2>Clear social proof, floating lightly above the scene.</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card glass interactive reveal">
+            <p>
+              “The first version already felt like a luxury launch film translated into a product site. The finish level
+              was exceptional.”
+            </p>
+            <strong>Amara Voss</strong>
+            <span>Chief Brand Officer, Northstar EV</span>
+          </article>
+          <article class="testimonial-card glass interactive reveal">
+            <p>
+              “They protected the interactive background while still giving us structure, readability, and a real conversion path.”
+            </p>
+            <strong>Julian Mercer</strong>
+            <span>Founder, Helio Systems</span>
+          </article>
+          <article class="testimonial-card glass interactive reveal">
+            <p>
+              “The entire experience felt expensive in the right way: calm, confident, and beautifully engineered.”
+            </p>
+            <strong>Sana Idris</strong>
+            <span>Creative Director, Maison Atlas</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--final" id="contact">
+        <article class="cta-card glass interactive reveal">
+          <p class="eyebrow">Conversion</p>
+          <h2>Build the page people remember before they remember the pitch.</h2>
+          <p>
+            Use the living Spline backdrop as a premium asset, not a gimmick, and wrap it in a conversion-ready system
+            that feels polished enough for Apple-grade expectations.
+          </p>
+          <div class="cta-card__actions">
+            <a class="button button--primary" href="app.html">Launch Working Model</a>
+            <a class="button button--secondary" href="#top">Back To Top</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-strip glass interactive">
+        <div class="footer-strip__brand">
+          <strong>AERIUM</strong>
+          <span>Spatial Product Atelier for premium digital launches.</span>
+        </div>
+        <div class="footer-strip__links">
+          <a href="#features">Features</a>
+          <a href="#showcase">Showcase</a>
+          <a href="#reviews">Reviews</a>
+          <a href="mailto:hello@aerium.studio">Contact</a>
+        </div>
+        <div class="footer-strip__meta">
+          <span>&copy; <span id="year"></span> Aerium Atelier</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

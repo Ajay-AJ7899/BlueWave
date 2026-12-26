@@ -1,0 +1,7 @@
+INFO:     Started server process [624]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8003 (Press CTRL+C to quit)
+2026-04-01 14:45:58,955 | INFO | app.services.route_engine | Route evaluation ship=[12.97, 77.59] zone=[12.95, 77.6] distance=2.47 near_risk=True current_toward_ship=True
+2026-04-01 14:45:58,957 | INFO | ocean-intelligence | POST /redirect-ship -> 200 in 4.32ms
+2026-04-01 14:46:00,995 | INFO | ocean-intelligence | GET /health -> 200 in 0.47ms

@@ -1,0 +1,19 @@
+INFO:     Started server process [4628]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-04-01 16:01:07,701 | INFO | ocean-intelligence | GET /health -> 200 in 0.94ms
+2026-04-01 16:01:28,613 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 16:01:28,614 | INFO | app.services.simulation_engine | Simulation completed with risk_score=81.93 best_action=Ship Redirection final_score=73.63 ranking=[{'title': 'Ship Redirection', 'ranking': 1, 'impact_score': 75.26, 'time_efficiency': 100.0, 'cost_efficiency': 30.0, 'final_score': 73.63}, {'title': 'Barrier Deployment', 'ranking': 2, 'impact_score': 70.33, 'time_efficiency': 79.5, 'cost_efficiency': 60.0, 'final_score': 71.02}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 54.15, 'time_efficiency': 40.0, 'cost_efficiency': 90.0, 'final_score': 57.08}]
+2026-04-01 16:01:28,615 | WARNING | app.services.alert_engine | Created pending alert id=1396da67-7424-4018-b1e3-fcf60309d2f4 risk_score=81.93
+2026-04-01 16:01:28,616 | INFO | ocean-intelligence | POST /simulate -> 200 in 5.78ms
+2026-04-01 16:02:34,548 | INFO | ocean-intelligence | GET /alerts -> 200 in 0.75ms
+2026-04-01 16:02:34,615 | WARNING | app.services.alert_engine | Notification sent for alert id=1396da67-7424-4018-b1e3-fcf60309d2f4 message=High pollution risk detected at (12.97, 77.59) at 2026-04-01T10:31:28.615829+00:00. Immediate action required. Risk score: 81.93.
+2026-04-01 16:02:34,616 | INFO | app.services.alert_engine | Approved alert id=1396da67-7424-4018-b1e3-fcf60309d2f4
+2026-04-01 16:02:34,616 | INFO | ocean-intelligence | POST /alerts/approve/1396da67-7424-4018-b1e3-fcf60309d2f4 -> 200 in 2.05ms
+2026-04-01 16:03:01,531 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (13.22, 78.11)
+2026-04-01 16:03:01,531 | INFO | app.services.simulation_engine | Simulation completed with risk_score=84.42 best_action=Barrier Deployment final_score=69.66 ranking=[{'title': 'Barrier Deployment', 'ranking': 1, 'impact_score': 70.46, 'time_efficiency': 74.75, 'cost_efficiency': 60.0, 'final_score': 69.66}, {'title': 'Manual Cleanup', 'ranking': 2, 'impact_score': 60.85, 'time_efficiency': 70.0, 'cost_efficiency': 90.0, 'final_score': 69.42}, {'title': 'Ship Redirection', 'ranking': 3, 'impact_score': 73.35, 'time_efficiency': 84.25, 'cost_efficiency': 30.0, 'final_score': 67.95}]
+2026-04-01 16:03:01,532 | WARNING | app.services.alert_engine | Created pending alert id=3d21a0aa-54a8-41e6-b578-b7f478eebfbe risk_score=84.42
+2026-04-01 16:03:01,532 | INFO | ocean-intelligence | POST /simulate -> 200 in 3.04ms
+2026-04-01 16:03:01,573 | INFO | app.services.alert_engine | Rejected alert id=3d21a0aa-54a8-41e6-b578-b7f478eebfbe
+2026-04-01 16:03:01,574 | INFO | ocean-intelligence | POST /alerts/reject/3d21a0aa-54a8-41e6-b578-b7f478eebfbe -> 200 in 1.81ms

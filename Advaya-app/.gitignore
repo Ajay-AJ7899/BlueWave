@@ -1,0 +1,60 @@
+# dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Expo
+.expo/
+.expo-shared/
+dist/
+build/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+.gradle/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+ios/Pods/
+ios/build/
+android/.gradle/
+android/build/
+android/app/build/
+
+# Metro
+.metro-health-check*
+
+# macOS
+.DS_Store
+*.pem
+Thumbs.db
+
+# local env files
+.env
+.env.*
+!.env.example
+.env*.local
+
+# editors
+.idea/
+.vscode/
+
+# python
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+
+# typescript
+*.tsbuildinfo
+
+# misc cache
+coverage/
+*.log

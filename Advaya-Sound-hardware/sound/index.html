@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auralis Marine Intelligence</title>
+    <meta
+      name="description"
+      content="Premium marine monitoring website with a full-page interactive Spline background."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #05111f;
+        --text: #f4f8ff;
+        --muted: #b9c6da;
+        --muted-strong: #8fa2c0;
+        --line: rgba(255, 255, 255, 0.14);
+        --line-strong: rgba(255, 255, 255, 0.22);
+        --glass: rgba(234, 243, 255, 0.08);
+        --glass-strong: rgba(234, 243, 255, 0.12);
+        --accent: #83c8ff;
+        --accent-2: #9de6ff;
+        --shadow: 0 18px 54px rgba(1, 9, 24, 0.32);
+        --shadow-soft: 0 8px 26px rgba(1, 9, 24, 0.18);
+        --radius-lg: 28px;
+        --radius-md: 22px;
+        --max: 1240px;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top left, rgba(117, 183, 255, 0.1), transparent 28%),
+          linear-gradient(180deg, #061220 0%, #071320 100%);
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+      }
+
+      a,
+      button {
+        font: inherit;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100vh;
+        overflow-x: clip;
+        isolation: isolate;
+      }
+
+      .spline-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .spline-stage spline-viewer {
+        width: 100%;
+        height: 100%;
+        display: block;
+        transform: translateZ(0);
+      }
+
+      #logo {
+        visibility: hidden;
+      }
+
+      .scene-tint,
+      .scene-glow,
+      .scene-noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .scene-tint {
+        background:
+          linear-gradient(180deg, rgba(3, 9, 20, 0.22) 0%, rgba(3, 9, 20, 0.32) 45%, rgba(3, 9, 20, 0.44) 100%),
+          radial-gradient(circle at 18% 18%, rgba(139, 212, 255, 0.1), transparent 22%);
+      }
+
+      .scene-glow {
+        background:
+          radial-gradient(circle at 78% 16%, rgba(160, 225, 255, 0.1), transparent 18%),
+          radial-gradient(circle at 26% 56%, rgba(131, 200, 255, 0.05), transparent 24%);
+      }
+
+      .scene-noise {
+        opacity: 0.04;
+        mix-blend-mode: screen;
+        background-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .perf-mode .spline-stage,
+      .perf-mode .scene-glow,
+      .perf-mode .scene-noise {
+        display: none;
+      }
+
+      .perf-mode .scene-tint {
+        background:
+          linear-gradient(180deg, rgba(3, 9, 20, 0.16) 0%, rgba(3, 9, 20, 0.24) 45%, rgba(3, 9, 20, 0.34) 100%),
+          radial-gradient(circle at 18% 18%, rgba(139, 212, 255, 0.06), transparent 22%);
+      }
+
+      .container {
+        width: min(calc(100% - 32px), var(--max));
+        margin: 0 auto;
+      }
+
+      .glass {
+        position: relative;
+        background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-soft), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(12px) saturate(135%);
+        -webkit-backdrop-filter: blur(12px) saturate(135%);
+      }
+
+      .glass::before {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.03) 38%, rgba(255, 255, 255, 0.1));
+        opacity: 0.42;
+        pointer-events: none;
+      }
+
+      .hover-card {
+        transition:
+          transform 0.35s var(--ease),
+          box-shadow 0.35s var(--ease),
+          border-color 0.35s var(--ease),
+          background 0.35s var(--ease);
+        will-change: transform;
+      }
+
+      .hover-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--line-strong);
+        box-shadow:
+          0 18px 42px rgba(1, 9, 24, 0.28),
+          0 0 20px rgba(131, 200, 255, 0.08),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      }
+
+      .section {
+        padding: 32px 0;
+        content-visibility: auto;
+        contain-intrinsic-size: 700px;
+      }
+
+      .sticky-nav-wrap {
+        position: sticky;
+        top: 18px;
+        z-index: 10;
+        padding-top: 18px;
+      }
+
+      .nav {
+        border-radius: 999px;
+        padding: 14px 18px 14px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        color: var(--text);
+      }
+
+      .brand-mark {
+        width: 50px;
+        height: 50px;
+        border-radius: 17px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 30% 28%, rgba(222, 247, 255, 0.36), transparent 38%),
+          linear-gradient(145deg, rgba(163, 224, 255, 0.2), rgba(84, 148, 210, 0.08));
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow:
+          0 14px 34px rgba(7, 17, 35, 0.26),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+          0 0 22px rgba(131, 200, 255, 0.16);
+        overflow: hidden;
+      }
+
+      .brand-mark svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .brand-text {
+        display: grid;
+        gap: 2px;
+      }
+
+      .brand-text strong {
+        display: block;
+        font-family: "Manrope", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #f8fbff;
+        text-shadow: 0 0 20px rgba(157, 230, 255, 0.08);
+      }
+
+      .brand-text span {
+        display: block;
+        font-size: 0.8rem;
+        letter-spacing: 0.02em;
+        color: rgba(198, 214, 238, 0.88);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a,
+      .footer-links a {
+        color: rgba(244, 248, 255, 0.84);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover,
+      .footer-links a:hover {
+        color: var(--accent-2);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 0 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition:
+          transform 0.4s var(--ease),
+          box-shadow 0.4s var(--ease),
+          border-color 0.4s var(--ease),
+          background 0.4s var(--ease);
+        cursor: pointer;
+        will-change: transform;
+      }
+
+      .button:hover {
+        transform: translateY(-3px);
+      }
+
+      .button-primary {
+        color: #02111e;
+        font-weight: 700;
+        background: linear-gradient(135deg, #d6f3ff 0%, #94d8ff 55%, #6dbdff 100%);
+        box-shadow:
+          0 18px 50px rgba(109, 189, 255, 0.28),
+          0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+      }
+
+      .button-secondary {
+        color: var(--text);
+        border-color: rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      }
+
+      .hero {
+        padding: 72px 0 34px;
+        content-visibility: visible;
+      }
+
+      .hero-shell {
+        position: relative;
+        min-height: 82vh;
+        display: grid;
+        align-items: center;
+      }
+
+      .hero-card {
+        width: min(920px, 100%);
+        padding: 32px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: rgba(244, 248, 255, 0.82);
+        font-size: 0.82rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        box-shadow: 0 0 18px rgba(131, 200, 255, 0.7);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+      }
+
+      .hero-title {
+        margin-top: 18px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.6rem, 5vw, 4.2rem);
+        font-weight: 600;
+        line-height: 0.92;
+        letter-spacing: -0.03em;
+        max-width: 17ch;
+        text-wrap: balance;
+      }
+
+      .hero-title .accent {
+        color: #d7f8ff;
+        text-shadow: 0 0 28px rgba(157, 230, 255, 0.3);
+      }
+
+      .hero-copy {
+        margin-top: 20px;
+        max-width: 44ch;
+        font-size: 1.06rem;
+        line-height: 1.78;
+        color: var(--muted);
+      }
+
+      .hero-actions,
+      .kpis,
+      .metric-row,
+      .timeline,
+      .footer-links,
+      .testimonial-grid,
+      .feature-grid,
+      .showcase-grid,
+      .showcase-stack,
+      .cta-actions {
+        gap: 18px;
+      }
+
+      .hero-actions,
+      .kpis,
+      .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .hero-actions {
+        margin-top: 26px;
+      }
+
+      .kpis {
+        margin-top: 28px;
+      }
+
+      .kpi {
+        min-width: 140px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .kpi strong {
+        display: block;
+        font-family: "Manrope", sans-serif;
+        font-size: 1.3rem;
+        margin-bottom: 4px;
+      }
+
+      .kpi span {
+        color: var(--muted-strong);
+        font-size: 0.9rem;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin-bottom: 22px;
+      }
+
+      .section-kicker {
+        color: rgba(244, 248, 255, 0.68);
+        font-size: 0.8rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .section-title {
+        font-size: clamp(2.2rem, 4vw, 4rem);
+        line-height: 0.96;
+        letter-spacing: -0.04em;
+        max-width: 12ch;
+      }
+
+      .section-copy {
+        max-width: 40ch;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .feature-grid,
+      .showcase-grid,
+      .testimonial-grid,
+      .metric-row,
+      .timeline,
+      .showcase-stack {
+        display: grid;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .feature-card,
+      .showcase-card,
+      .testimonial-card,
+      .workflow-card,
+      .metric-card,
+      .cta-card,
+      .footer-shell,
+      .about-copy {
+        border-radius: var(--radius-md);
+      }
+
+      .feature-card {
+        padding: 24px;
+      }
+
+      .icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+        background: linear-gradient(135deg, rgba(166, 231, 255, 0.22), rgba(109, 189, 255, 0.08));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #d7f8ff;
+        box-shadow: 0 0 24px rgba(131, 200, 255, 0.12);
+      }
+
+      .feature-card h3,
+      .showcase-card h3,
+      .about-copy h3,
+      .workflow-card h3,
+      .testimonial-card h3 {
+        font-size: 1.18rem;
+        margin-bottom: 10px;
+      }
+
+      .feature-card p,
+      .showcase-card p,
+      .about-copy p,
+      .workflow-card p,
+      .testimonial-card p,
+      .cta-card p,
+      .footer-note {
+        color: var(--muted);
+        line-height: 1.72;
+        margin: 0;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .about-copy,
+      .workflow-card,
+      .cta-card {
+        padding: 28px;
+      }
+
+      .metric-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 22px;
+      }
+
+      .metric-card {
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .metric-card strong {
+        display: block;
+        font-size: 1.25rem;
+        margin-bottom: 6px;
+      }
+
+      .metric-card span {
+        color: var(--muted-strong);
+        font-size: 0.9rem;
+      }
+
+      .timeline {
+        margin-top: 24px;
+      }
+
+      .timeline-step {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .timeline-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #081322;
+        font-weight: 700;
+        background: linear-gradient(135deg, #d6f3ff, #8fd8ff);
+        box-shadow: 0 0 18px rgba(157, 230, 255, 0.2);
+      }
+
+      .timeline-step strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .showcase-card {
+        padding: 24px;
+        min-height: 220px;
+      }
+
+      .showcase-card.featured {
+        min-height: 458px;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        background:
+          linear-gradient(180deg, rgba(238, 245, 255, 0.05), rgba(238, 245, 255, 0.08)),
+          radial-gradient(circle at 78% 18%, rgba(157, 230, 255, 0.22), transparent 22%);
+      }
+
+      .card-label {
+        display: inline-flex;
+        padding: 9px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(244, 248, 255, 0.9);
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .testimonial-card {
+        padding: 24px;
+      }
+
+      .testimonial-text {
+        font-size: 1rem;
+        line-height: 1.82;
+        color: rgba(244, 248, 255, 0.88);
+      }
+
+      .testimonial-meta {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .person strong {
+        display: block;
+        font-size: 0.96rem;
+      }
+
+      .person span {
+        color: var(--muted-strong);
+        font-size: 0.88rem;
+      }
+
+      .rating {
+        color: #d7f8ff;
+        letter-spacing: 0.18em;
+        text-shadow: 0 0 18px rgba(157, 230, 255, 0.28);
+      }
+
+      .cta-card {
+        text-align: center;
+        width: min(820px, 100%);
+        margin: 0 auto;
+        box-shadow: var(--shadow);
+      }
+
+      .cta-card h2 {
+        font-size: clamp(2.4rem, 4vw, 4.2rem);
+        line-height: 0.96;
+        letter-spacing: -0.04em;
+        max-width: 14ch;
+        margin: 10px auto 16px;
+      }
+
+      .cta-card p {
+        max-width: 48ch;
+        margin: 0 auto;
+      }
+
+      .cta-actions {
+        justify-content: center;
+        margin-top: 24px;
+      }
+
+      .footer {
+        padding: 20px 0 46px;
+      }
+
+      .footer-shell {
+        padding: 22px 24px;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .footer-note {
+        color: var(--muted-strong);
+        font-size: 0.9rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.6s var(--ease),
+          transform 0.6s var(--ease);
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1100px) {
+        .scene-noise,
+        .scene-glow {
+          display: none;
+        }
+
+        .feature-grid,
+        .testimonial-grid,
+        .metric-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .about-grid,
+        .showcase-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-shell {
+          min-height: auto;
+          padding-top: 28px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .glass {
+          backdrop-filter: blur(8px) saturate(120%);
+          -webkit-backdrop-filter: blur(8px) saturate(120%);
+        }
+
+        .nav {
+          border-radius: 28px;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .hero {
+          padding-top: 36px;
+        }
+
+        .hero-card,
+        .feature-card,
+        .about-copy,
+        .workflow-card,
+        .showcase-card,
+        .testimonial-card,
+        .cta-card,
+        .footer-shell {
+          padding: 22px;
+          border-radius: 22px;
+          backdrop-filter: blur(8px) saturate(120%);
+          -webkit-backdrop-filter: blur(8px) saturate(120%);
+        }
+
+        .feature-grid,
+        .testimonial-grid,
+        .metric-row {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-title {
+          max-width: 10ch;
+          font-size: clamp(2.4rem, 10vw, 3.5rem);
+        }
+
+        .section-head {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .hover-card,
+        .button,
+        .reveal {
+          transition: none;
+        }
+
+        .hover-card:hover,
+        .button:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="spline-stage" aria-hidden="true">
+        <spline-viewer id="logo" url="https://prod.spline.design/BT5Kv1jo2jutEurK/scene.splinecode"></spline-viewer>
+      </div>
+      <div class="scene-tint"></div>
+      <div class="scene-glow"></div>
+      <div class="scene-noise"></div>
+
+      <div class="content">
+        <div class="container sticky-nav-wrap">
+          <nav class="nav glass reveal" aria-label="Primary">
+            <a class="brand" href="#top" aria-label="Auralis home">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <defs>
+                    <linearGradient id="auralisStroke" x1="5" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#E8FAFF"></stop>
+                      <stop offset="0.5" stop-color="#9EDBFF"></stop>
+                      <stop offset="1" stop-color="#5DAEFF"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path d="M16 4.5L24.8 9.4V18.9L16 27.5L7.2 18.9V9.4L16 4.5Z" stroke="url(#auralisStroke)" stroke-width="1.5"></path>
+                  <path d="M10.8 18.1L15.95 9.4L21.15 18.1" stroke="url(#auralisStroke)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M12.8 18.2H19.1" stroke="url(#auralisStroke)" stroke-width="1.5" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="brand-text">
+                <strong>Auralis</strong>
+                <span>Marine Intelligence Studio</span>
+              </span>
+            </a>
+
+            <div class="nav-links">
+              <a href="#features">Features</a>
+              <a href="#about">About</a>
+              <a href="#showcase">Showcase</a>
+              <a href="#testimonials">Trust</a>
+            </div>
+
+            <a class="button button-primary" href="http://127.0.0.1:8501">Book a Demo</a>
+          </nav>
+        </div>
+
+        <main id="top">
+          <section class="hero section">
+            <div class="container hero-shell">
+              <div class="hero-card glass reveal">
+                <div class="eyebrow">
+                  <span class="eyebrow-dot"></span>
+                  Luxury marine SaaS experience
+                </div>
+
+                <h1 class="hero-title">
+                  Precision ocean intelligence
+                  <span class="accent">wrapped in cinematic clarity.</span>
+                </h1>
+
+                <p class="hero-copy">
+                  Auralis turns complex monitoring, sensing, and underwater analytics into an elegant operating
+                  surface. The experience stays immersive and premium while your teams move faster with calmer,
+                  more confident decisions.
+                </p>
+
+                <div class="hero-actions">
+                  <a class="button button-primary" href="http://127.0.0.1:8501">Start the Conversation</a>
+                  <a class="button button-secondary" href="#showcase">Explore the Platform</a>
+                </div>
+
+                <div class="kpis" aria-label="Platform highlights">
+                  <div class="kpi">
+                    <strong>98.7%</strong>
+                    <span>Signal confidence</span>
+                  </div>
+                  <div class="kpi">
+                    <strong>12 ms</strong>
+                    <span>Realtime response</span>
+                  </div>
+                  <div class="kpi">
+                    <strong>24/7</strong>
+                    <span>Autonomous awareness</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="features">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="section-kicker">Capabilities</div>
+                  <h2 class="section-title">Glass-grade interfaces for mission-critical monitoring.</h2>
+                </div>
+                <p class="section-copy">
+                  Built with luxury SaaS discipline: generous spacing, premium motion, subtle depth, and precise
+                  hierarchy that keeps the experience readable over the living Spline scene.
+                </p>
+              </div>
+
+              <div class="feature-grid">
+                <article class="feature-card glass hover-card reveal">
+                  <div class="icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.4"></circle>
+                      <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+                    </svg>
+                  </div>
+                  <h3>Realtime marine awareness</h3>
+                  <p>Sensor fusion and monitoring layers come together in a clear command surface that feels fast, calm, and expensive.</p>
+                </article>
+
+                <article class="feature-card glass hover-card reveal">
+                  <div class="icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 17L12 7L19 17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M8 15H16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+                    </svg>
+                  </div>
+                  <h3>Luxury visual hierarchy</h3>
+                  <p>Frosted glass modules float elegantly without smothering the interactive background or interrupting cursor depth.</p>
+                </article>
+
+                <article class="feature-card glass hover-card reveal">
+                  <div class="icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <rect x="5" y="5" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.4"></rect>
+                      <path d="M8.5 12H15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+                      <path d="M12 8.5V15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+                    </svg>
+                  </div>
+                  <h3>Production-grade responsiveness</h3>
+                  <p>Every section retains clarity, clickability, and composure from widescreen executive decks to compact mobile devices.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="about">
+            <div class="container about-grid">
+              <article class="about-copy glass reveal">
+                <div class="section-kicker">Value proposition</div>
+                <h2 class="section-title">The feel of a future brand. The rigor of an operating system.</h2>
+                <p>
+                  Auralis is designed for teams that want atmosphere and performance in the same product. From
+                  vessel intelligence to coastal monitoring, it transforms raw complexity into a polished, executive-grade
+                  experience that still serves operators under pressure.
+                </p>
+
+                <div class="metric-row">
+                  <div class="metric-card">
+                    <strong>42%</strong>
+                    <span>Faster review cycles</span>
+                  </div>
+                  <div class="metric-card">
+                    <strong>8x</strong>
+                    <span>Signal visibility</span>
+                  </div>
+                  <div class="metric-card">
+                    <strong>99.2%</strong>
+                    <span>Operational uptime</span>
+                  </div>
+                </div>
+              </article>
+
+              <aside class="workflow-card glass hover-card reveal" aria-label="Workflow">
+                <div class="section-kicker">Workflow</div>
+                <h3>Elegant from signal intake to boardroom insight.</h3>
+                <p>Each step is designed to feel purposeful, minimal, and reliable while preserving premium visual continuity.</p>
+
+                <div class="timeline">
+                  <div class="timeline-step">
+                    <div class="timeline-badge">1</div>
+                    <div>
+                      <strong>Collect and calibrate</strong>
+                      <span>Ingest underwater feeds, vehicle telemetry, and live environmental signals in one refined surface.</span>
+                    </div>
+                  </div>
+                  <div class="timeline-step">
+                    <div class="timeline-badge">2</div>
+                    <div>
+                      <strong>Model and prioritize</strong>
+                      <span>Apply intelligence layers that surface risk, performance, and anomalies without visual overload.</span>
+                    </div>
+                  </div>
+                  <div class="timeline-step">
+                    <div class="timeline-badge">3</div>
+                    <div>
+                      <strong>Present with confidence</strong>
+                      <span>Move from operator workflow to stakeholder narrative with the same cinematic design system.</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="section" id="showcase">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="section-kicker">Product showcase</div>
+                  <h2 class="section-title">Layered experiences with luxury-card depth.</h2>
+                </div>
+                <p class="section-copy">
+                  Showcase surfaces are arranged like premium editorial spreads, with hierarchy, light, and hover motion doing the heavy lifting.
+                </p>
+              </div>
+
+              <div class="showcase-grid">
+                <article class="showcase-card featured glass hover-card reveal">
+                  <span class="card-label">Flagship command view</span>
+                  <h3>One surface for fleets, habitats, and intelligence streams.</h3>
+                  <p>
+                    Pull telemetry, asset health, mission readiness, and anomaly tracking into a single environment that feels
+                    tailored for high-value decisions.
+                  </p>
+                </article>
+
+                <div class="showcase-stack">
+                  <article class="showcase-card glass hover-card reveal">
+                    <span class="card-label">Client portal</span>
+                    <h3>Elegant stakeholder snapshots</h3>
+                    <p>Premium cards and restrained glow treatments keep summaries polished without feeling ornamental.</p>
+                  </article>
+
+                  <article class="showcase-card glass hover-card reveal">
+                    <span class="card-label">Operations layer</span>
+                    <h3>Actionable workflows</h3>
+                    <p>Time-based sequences, threshold triggers, and mission states stay readable over an active 3D background.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="testimonials">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="section-kicker">Trust layer</div>
+                  <h2 class="section-title">Confidence, carried in quiet glass.</h2>
+                </div>
+                <p class="section-copy">
+                  Floating testimonial modules reinforce credibility while preserving the openness and interactivity of the Spline scene.
+                </p>
+              </div>
+
+              <div class="testimonial-grid">
+                <article class="testimonial-card glass hover-card reveal">
+                  <p class="testimonial-text">
+                    “The interface feels like a concept film brought into production. It gave our clients immediate confidence
+                    before we even walked them through the metrics.”
+                  </p>
+                  <div class="testimonial-meta">
+                    <div class="person">
+                      <strong>Elena Ross</strong>
+                      <span>Chief Experience Officer, Pelagic Systems</span>
+                    </div>
+                    <div class="rating" aria-label="5 star review">★★★★★</div>
+                  </div>
+                </article>
+
+                <article class="testimonial-card glass hover-card reveal">
+                  <p class="testimonial-text">
+                    “What stands out is the restraint. It is futuristic without becoming loud, and the moving background still feels usable.”
+                  </p>
+                  <div class="testimonial-meta">
+                    <div class="person">
+                      <strong>Marcus Lee</strong>
+                      <span>VP Product, Northcurrent Labs</span>
+                    </div>
+                    <div class="rating" aria-label="5 star review">★★★★★</div>
+                  </div>
+                </article>
+
+                <article class="testimonial-card glass hover-card reveal">
+                  <p class="testimonial-text">
+                    “Auralis is the rare product story that feels both premium and operational. It carries the weight of a boardroom brand.”
+                  </p>
+                  <div class="testimonial-meta">
+                    <div class="person">
+                      <strong>Sofia Almeida</strong>
+                      <span>Strategy Director, Blue Arc Mobility</span>
+                    </div>
+                    <div class="rating" aria-label="5 star review">★★★★★</div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="cta">
+            <div class="container">
+              <div class="cta-card glass reveal">
+                <div class="section-kicker">Conversion</div>
+                <h2>Let the background breathe. Let the product sell itself.</h2>
+                <p>
+                  Launch a premium web presence that feels immersive, expensive, and fully production ready, while keeping
+                  the Spline scene alive as the centerpiece of the experience.
+                </p>
+                <div class="cta-actions">
+                  <a class="button button-primary" href="mailto:hello@auralis.studio">Request Launch Access</a>
+                  <a class="button button-secondary" href="#top">Back to Top</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <div class="container">
+            <div class="footer-shell glass reveal">
+              <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none">
+                    <defs>
+                      <linearGradient id="auralisStrokeFooter" x1="5" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#E8FAFF"></stop>
+                        <stop offset="0.5" stop-color="#9EDBFF"></stop>
+                        <stop offset="1" stop-color="#5DAEFF"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path d="M16 4.5L24.8 9.4V18.9L16 27.5L7.2 18.9V9.4L16 4.5Z" stroke="url(#auralisStrokeFooter)" stroke-width="1.5"></path>
+                    <path d="M10.8 18.1L15.95 9.4L21.15 18.1" stroke="url(#auralisStrokeFooter)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M12.8 18.2H19.1" stroke="url(#auralisStrokeFooter)" stroke-width="1.5" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+                <div class="brand-text">
+                  <strong>Auralis</strong>
+                  <span>Immersive marine intelligence systems</span>
+                </div>
+              </div>
+
+              <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#showcase">Showcase</a>
+                <a href="#cta">Contact</a>
+              </div>
+
+              <div class="footer-note">Designed for a luxury, cinematic, glass-first web presence.</div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const compactViewport = window.innerWidth < 1200;
+      const limitedCpu = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+      const limitedMemory = navigator.deviceMemory && navigator.deviceMemory <= 4;
+      const usePerformanceMode = reduceMotion || compactViewport || limitedCpu || limitedMemory;
+
+      if (usePerformanceMode) {
+        document.documentElement.classList.add("perf-mode");
+      } else {
+        const loadSpline = () => {
+          const script = document.createElement("script");
+          script.type = "module";
+          script.src = "https://unpkg.com/@splinetool/viewer@1.12.73/build/spline-viewer.js";
+          document.head.appendChild(script);
+        };
+
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(loadSpline, { timeout: 1800 });
+        } else {
+          window.setTimeout(loadSpline, 900);
+        }
+      }
+
+      const reveals = document.querySelectorAll(".reveal");
+
+      if (usePerformanceMode) {
+        reveals.forEach((element) => element.classList.add("in-view"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -10% 0px" }
+        );
+
+        reveals.forEach((element) => observer.observe(element));
+      }
+    </script>
+  </body>
+</html>

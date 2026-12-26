@@ -1,0 +1,39 @@
+INFO:     Started server process [22664]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-04-01 14:53:55,599 | INFO | ocean-intelligence | OPTIONS /simulate -> 200 in 0.34ms
+2026-04-01 14:53:55,608 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 14:53:55,610 | INFO | app.services.simulation_engine | Simulation completed with risk_score=84.23 best_action=Barrier Deployment final_score=75.72 ranking=[{'title': 'Barrier Deployment', 'ranking': 1, 'impact_score': 73.43, 'time_efficiency': 90.0, 'cost_efficiency': 60.0, 'final_score': 75.72}, {'title': 'Ship Redirection', 'ranking': 2, 'impact_score': 73.26, 'time_efficiency': 84.25, 'cost_efficiency': 30.0, 'final_score': 67.91}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 56.97, 'time_efficiency': 50.88, 'cost_efficiency': 90.0, 'final_score': 61.75}]
+2026-04-01 14:53:55,612 | INFO | ocean-intelligence | POST /simulate -> 200 in 7.23ms
+2026-04-01 14:54:04,365 | INFO | ocean-intelligence | GET /health -> 200 in 0.80ms
+2026-04-01 14:55:28,120 | INFO | ocean-intelligence | OPTIONS /simulate -> 200 in 0.27ms
+2026-04-01 14:55:28,131 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 14:55:28,132 | INFO | app.services.simulation_engine | Simulation completed with risk_score=84.23 best_action=Barrier Deployment final_score=75.72 ranking=[{'title': 'Barrier Deployment', 'ranking': 1, 'impact_score': 73.43, 'time_efficiency': 90.0, 'cost_efficiency': 60.0, 'final_score': 75.72}, {'title': 'Ship Redirection', 'ranking': 2, 'impact_score': 73.26, 'time_efficiency': 84.25, 'cost_efficiency': 30.0, 'final_score': 67.91}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 56.97, 'time_efficiency': 50.88, 'cost_efficiency': 90.0, 'final_score': 61.75}]
+2026-04-01 14:55:28,133 | INFO | ocean-intelligence | POST /simulate -> 200 in 5.84ms
+2026-04-01 14:56:31,376 | INFO | ocean-intelligence | GET / -> 404 in 0.32ms
+2026-04-01 14:56:31,495 | INFO | ocean-intelligence | GET /favicon.ico -> 404 in 0.18ms
+2026-04-01 14:57:53,934 | INFO | ocean-intelligence | GET /redirect-ship -> 405 in 0.23ms
+2026-04-01 14:59:15,488 | INFO | ocean-intelligence | GET /docs -> 200 in 0.29ms
+2026-04-01 14:59:23,039 | INFO | ocean-intelligence | GET /openapi.json -> 200 in 52.79ms
+2026-04-01 15:00:03,028 | INFO | ocean-intelligence | GET /health -> 200 in 0.21ms
+2026-04-01 15:07:00,410 | INFO | ocean-intelligence | OPTIONS /simulate -> 200 in 0.17ms
+2026-04-01 15:07:00,416 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 15:07:00,417 | INFO | app.services.simulation_engine | Simulation completed with risk_score=84.23 best_action=Barrier Deployment final_score=75.72 ranking=[{'title': 'Barrier Deployment', 'ranking': 1, 'impact_score': 73.43, 'time_efficiency': 90.0, 'cost_efficiency': 60.0, 'final_score': 75.72}, {'title': 'Ship Redirection', 'ranking': 2, 'impact_score': 73.26, 'time_efficiency': 84.25, 'cost_efficiency': 30.0, 'final_score': 67.91}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 56.97, 'time_efficiency': 50.88, 'cost_efficiency': 90.0, 'final_score': 61.75}]
+2026-04-01 15:07:00,417 | INFO | ocean-intelligence | POST /simulate -> 200 in 3.08ms
+2026-04-01 15:10:58,697 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 15:10:58,699 | INFO | app.services.simulation_engine | Simulation completed with risk_score=84.23 best_action=Barrier Deployment final_score=75.72 ranking=[{'title': 'Barrier Deployment', 'ranking': 1, 'impact_score': 73.43, 'time_efficiency': 90.0, 'cost_efficiency': 60.0, 'final_score': 75.72}, {'title': 'Ship Redirection', 'ranking': 2, 'impact_score': 73.26, 'time_efficiency': 84.25, 'cost_efficiency': 30.0, 'final_score': 67.91}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 56.97, 'time_efficiency': 50.88, 'cost_efficiency': 90.0, 'final_score': 61.75}]
+2026-04-01 15:10:58,701 | INFO | ocean-intelligence | POST /simulate -> 200 in 4.69ms
+2026-04-01 15:19:15,535 | INFO | ocean-intelligence | OPTIONS /simulate -> 200 in 0.10ms
+2026-04-01 15:19:15,540 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 15:19:15,541 | INFO | app.services.simulation_engine | Simulation completed with risk_score=84.23 best_action=Barrier Deployment final_score=75.72 ranking=[{'title': 'Barrier Deployment', 'ranking': 1, 'impact_score': 73.43, 'time_efficiency': 90.0, 'cost_efficiency': 60.0, 'final_score': 75.72}, {'title': 'Ship Redirection', 'ranking': 2, 'impact_score': 73.26, 'time_efficiency': 84.25, 'cost_efficiency': 30.0, 'final_score': 67.91}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 56.97, 'time_efficiency': 50.88, 'cost_efficiency': 90.0, 'final_score': 61.75}]
+2026-04-01 15:19:15,542 | INFO | ocean-intelligence | POST /simulate -> 200 in 3.30ms
+2026-04-01 15:20:31,078 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 15:20:31,081 | INFO | app.services.simulation_engine | Simulation completed with risk_score=84.23 best_action=Barrier Deployment final_score=75.72 ranking=[{'title': 'Barrier Deployment', 'ranking': 1, 'impact_score': 73.43, 'time_efficiency': 90.0, 'cost_efficiency': 60.0, 'final_score': 75.72}, {'title': 'Ship Redirection', 'ranking': 2, 'impact_score': 73.26, 'time_efficiency': 84.25, 'cost_efficiency': 30.0, 'final_score': 67.91}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 56.97, 'time_efficiency': 50.88, 'cost_efficiency': 90.0, 'final_score': 61.75}]
+2026-04-01 15:20:31,082 | INFO | ocean-intelligence | POST /simulate -> 200 in 4.37ms
+2026-04-01 15:23:48,497 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 15:23:48,500 | INFO | app.services.simulation_engine | Simulation completed with risk_score=84.23 best_action=Barrier Deployment final_score=75.72 ranking=[{'title': 'Barrier Deployment', 'ranking': 1, 'impact_score': 73.43, 'time_efficiency': 90.0, 'cost_efficiency': 60.0, 'final_score': 75.72}, {'title': 'Ship Redirection', 'ranking': 2, 'impact_score': 73.26, 'time_efficiency': 84.25, 'cost_efficiency': 30.0, 'final_score': 67.91}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 56.97, 'time_efficiency': 50.88, 'cost_efficiency': 90.0, 'final_score': 61.75}]
+2026-04-01 15:23:48,501 | INFO | ocean-intelligence | POST /simulate -> 200 in 5.39ms
+2026-04-01 15:24:40,256 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 15:24:40,257 | INFO | app.services.simulation_engine | Simulation completed with risk_score=84.23 best_action=Barrier Deployment final_score=75.72 ranking=[{'title': 'Barrier Deployment', 'ranking': 1, 'impact_score': 73.43, 'time_efficiency': 90.0, 'cost_efficiency': 60.0, 'final_score': 75.72}, {'title': 'Ship Redirection', 'ranking': 2, 'impact_score': 73.26, 'time_efficiency': 84.25, 'cost_efficiency': 30.0, 'final_score': 67.91}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 56.97, 'time_efficiency': 50.88, 'cost_efficiency': 90.0, 'final_score': 61.75}]
+2026-04-01 15:24:40,258 | INFO | ocean-intelligence | POST /simulate -> 200 in 3.16ms

@@ -1,0 +1,8 @@
+INFO:     Started server process [17728]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+2026-04-01 14:41:01,925 | INFO | ocean-intelligence | GET /health -> 200 in 0.70ms
+2026-04-01 14:41:14,962 | INFO | app.services.simulation_engine | Running pollution simulation for coordinates (12.97, 77.59)
+2026-04-01 14:41:14,965 | INFO | app.services.simulation_engine | Simulation completed with risk_score=81.93 best_action=Ship Redirection final_score=73.63 ranking=[{'title': 'Ship Redirection', 'ranking': 1, 'impact_score': 75.26, 'time_efficiency': 100.0, 'cost_efficiency': 30.0, 'final_score': 73.63}, {'title': 'Barrier Deployment', 'ranking': 2, 'impact_score': 70.33, 'time_efficiency': 79.5, 'cost_efficiency': 60.0, 'final_score': 71.02}, {'title': 'Manual Cleanup', 'ranking': 3, 'impact_score': 54.15, 'time_efficiency': 40.0, 'cost_efficiency': 90.0, 'final_score': 57.08}]
+2026-04-01 14:41:14,966 | INFO | ocean-intelligence | POST /simulate -> 200 in 11.33ms
